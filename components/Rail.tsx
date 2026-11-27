@@ -287,7 +287,8 @@ function RailItem({
     >
       {!isOpen && (
         <Piece
-          layoutId={`piece-${product.id}`}
+          // seule la pièce mise en avant participe à la transition partagée (mesures DOM minimales)
+          layoutId={isFocused ? `piece-${product.id}` : undefined}
           product={product}
           colorway={colorway}
           size={S}
@@ -298,7 +299,7 @@ function RailItem({
           scale={scale}
           reducedMotion={reducedMotion}
           eager={index < 5}
-          style={{ left: -S / 2 }}
+          left={-S / 2}
         />
       )}
       <button

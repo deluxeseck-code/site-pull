@@ -2,7 +2,6 @@
 
 import {
   AnimatePresence,
-  LayoutGroup,
   MotionConfig,
   animate,
   motion,
@@ -184,7 +183,7 @@ export function Shop({ products }: { products: Product[] }) {
         <div ref={deviceRef} className="device">
           <div ref={probeRef} className="safe-probe" aria-hidden="true" />
           {metrics && (
-            <LayoutGroup>
+            <>
               <Wire width={metrics.width} y={visibleWireY} sag={sag} />
               <Rail
                 products={products}
@@ -244,7 +243,7 @@ export function Shop({ products }: { products: Product[] }) {
                   />
                 ))}
               </div>
-            </LayoutGroup>
+            </>
           )}
         </div>
       </main>

@@ -190,7 +190,6 @@ export function ProductSheet({
               tagOpacity={tagOpacity}
               reducedMotion={reducedMotion}
               eager
-              style={{ left: 0 }}
             />
           )}
         </motion.div>

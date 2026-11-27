@@ -204,7 +204,7 @@ function DyeLayer({
  * Le sweat : faces 3D (face / profil / dos) + ombre portée,
  * avec transition « teinture » quand le coloris change.
  */
-export function Garment({
+export const Garment = memo(function Garment({
   colorway,
   theta,
   size,
@@ -254,4 +254,4 @@ export function Garment({
       ))}
     </div>
   );
-}
+});
