@@ -77,3 +77,9 @@ body {
 :focus-visible {
   outline: none;
 }
+
+/* Double toucher (tourner puis ouvrir) : jamais de zoom involontaire sur iOS. */
+button,
+a {
+  touch-action: manipulation;
+}

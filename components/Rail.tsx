@@ -128,6 +128,19 @@ export function Rail({
     else ensureVisible(next);
   };
 
+  // Molette / trackpad horizontal (desktop) : on fait glisser le portant puis on se cale sur un cran.
+  const wheelTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(wheelTimer.current), []);
+  const onWheel = (event: React.WheelEvent) => {
+    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.shiftKey ? event.deltaY : 0;
+    if (!delta || sheetOpen) return;
+    if (focused !== null) onFocus(null);
+    x.stop();
+    x.set(clamp(x.get() - delta, minX - 40, 40));
+    clearTimeout(wheelTimer.current);
+    wheelTimer.current = setTimeout(() => animate(x, snap(x.get()), springs.rail), 140);
+  };
+
   const contentWidth = firstCenter * 2 + products.length * slotW;
   const sheetOpen = openIndex !== null;
 
@@ -137,6 +150,7 @@ export function Rail({
       style={{ top: metrics.railWireY, height: metrics.sFocus * PIECE.boxHeight, y: offsetY }}
       inert={sheetOpen}
       aria-hidden={sheetOpen || undefined}
+      onWheel={onWheel}
     >
       <motion.div
         role="list"
